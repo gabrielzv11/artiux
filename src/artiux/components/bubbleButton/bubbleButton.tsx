@@ -57,6 +57,7 @@ export default function BubbleButton({ loading, svgDelay = 0.05, svgDuration = 2
 
 	return (
 		<button
+			{...props}
 			onClick={handleClick}
 			className={cn(
 				'relative flex items-center gap-1 overflow-hidden rounded border border-white px-6 py-2 font-mono tracking-wider text-white transition-all duration-100',

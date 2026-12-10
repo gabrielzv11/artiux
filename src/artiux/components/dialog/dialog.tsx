@@ -19,11 +19,12 @@ export default function Dialog({ closeButton, open, onClose, children, ...props 
 	useOutsideClick(modalRef, () => onClose());
 
 	useEffect(() => {
-		if (open) {
-			document.body.style.overflow = 'hidden';
-		} else {
+		if (!open) return;
+
+		document.body.style.overflow = 'hidden';
+		return () => {
 			document.body.style.overflow = 'auto';
-		}
+		};
 	}, [open]);
 
 	return (

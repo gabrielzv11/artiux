@@ -151,7 +151,7 @@ export interface TabsProps {
  */
 
 export function Tabs({
-	tabs: propTabs,
+	tabs,
 	containerClassName,
 	activeTabClassName,
 	tabClassName,
@@ -159,17 +159,12 @@ export function Tabs({
 	onTabChange,
 	defaultValue,
 }: TabsProps) {
-	const initialTab = defaultValue ? propTabs.find((tab) => tab.value === defaultValue) || propTabs[0] : propTabs[0];
+	const initialTab = defaultValue ? tabs.find((tab) => tab.value === defaultValue) || tabs[0] : tabs[0];
 	const [active, setActive] = useState<Tab>(initialTab);
-	const [tabs, setTabs] = useState<Tab[]>(propTabs);
 
-	const moveSelectedTabToTop = (idx: number) => {
-		const newTabs = [...propTabs];
-		const selectedTab = newTabs.splice(idx, 1);
-		newTabs.unshift(selectedTab[0]);
-		setTabs(newTabs);
-		setActive(newTabs[0]);
-		onTabChange?.(newTabs[0]);
+	const selectTab = (tab: Tab) => {
+		setActive(tab);
+		onTabChange?.(tab);
 	};
 
 	const [hovering, setHovering] = useState(false);
@@ -187,10 +182,10 @@ export function Tabs({
 					containerClassName
 				)}
 			>
-				{propTabs.map((tab, idx) => (
+				{tabs.map((tab) => (
 					<button
 						key={tab.title}
-						onPointerUp={() => moveSelectedTabToTop(idx)}
+						onClick={() => selectTab(tab)}
 						className={cn('relative shrink-0 rounded-xl px-4 py-2 outline-none', tabClassName)}
 						onMouseEnter={() => setHovering(true)}
 						onMouseLeave={() => setHovering(false)}
@@ -212,12 +207,12 @@ export function Tabs({
 					</button>
 				))}
 			</div>
-			<FadeInDiv tabs={tabs} active={active} key={active.value} hovering={hovering} className={cn('', contentClassName)} />
+			<FadeInDiv active={active} key={active.value} hovering={hovering} className={cn('', contentClassName)} />
 		</>
 	);
 }
 
-export const FadeInDiv = ({ tabs, className }: { className?: string; key?: string; tabs: Tab[]; active: Tab; hovering?: boolean }) => {
-	return <div className={cn('relative h-full w-full', className)}>{tabs[0].content}</div>;
+export const FadeInDiv = ({ active, className }: { className?: string; key?: string; active: Tab; hovering?: boolean }) => {
+	return <div className={cn('relative h-full w-full', className)}>{active.content}</div>;
 };
 `;

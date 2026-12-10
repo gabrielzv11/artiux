@@ -57,8 +57,7 @@ describe('Dialog', () => {
 		expect(setup().container.querySelector('svg')).not.toBeInTheDocument();
 	});
 
-	// BUG conhecido: falta cleanup no effect; navegar com o dialog aberto deixa a página sem scroll.
-	it.fails('libera o scroll ao desmontar aberto', () => {
+	it('libera o scroll ao desmontar aberto', () => {
 		setup().unmount();
 		expect(document.body.style.overflow).not.toBe('hidden');
 	});

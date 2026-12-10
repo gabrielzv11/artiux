@@ -184,7 +184,7 @@ export function CardTitle({ srOnly, children, ...props }: CardTitleProps) {
 
 export function CardDescription({ children, ...props }: CardContentProps) {
 	return (
-		<div {...props} className={cn('text-emphasis-low', textVariants({ typography: 'description-2' }))}>
+		<div {...props} className={cn('text-emphasis-low', textVariants({ typography: 'description-2' }), props.className)}>
 			{children}
 		</div>
 	);
