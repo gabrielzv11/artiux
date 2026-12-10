@@ -189,6 +189,7 @@ function TextFieldComponent<TFieldValues extends FieldValues = FieldValues>(
 				<div className='relative rounded-xl focus-within:outline-none'>
 					{mask ? (
 						<InputMask
+							{...props}
 							{...fieldProps}
 							ref={ref as React.Ref<HTMLInputElement>}
 							id={id}
@@ -227,25 +228,23 @@ function TextFieldComponent<TFieldValues extends FieldValues = FieldValues>(
 				}
 
 				const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-					if (!handler) return field.onChange(e.target.value);
+					if (handler) {
+						const { display, formValue, prevNumeric } = handler.onChange(e.target.value);
 
-					const { display, formValue, prevNumeric } = handler.onChange(e.target.value);
+						setCustomState({ display, prevNumeric });
 
-					setCustomState({ display, prevNumeric });
+						field.onChange(formValue as PathValue<TFieldValues, Path<TFieldValues>>);
+					} else {
+						field.onChange(e);
+					}
 
-					field.onChange(formValue as PathValue<TFieldValues, Path<TFieldValues>>);
+					props.onChange?.(e);
 				};
-
-				const customProps = handler
-					? {
-							...handler.inputProps(customState),
-							onChange: handleChange,
-						}
-					: {};
 
 				return renderInput({
 					...field,
-					...customProps,
+					...handler?.inputProps(customState),
+					onChange: handleChange,
 					onBlur: (e: React.FocusEvent<HTMLInputElement>) => {
 						field.onBlur();
 						props.onBlur?.(e);
