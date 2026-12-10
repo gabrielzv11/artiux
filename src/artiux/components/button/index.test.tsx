@@ -84,8 +84,7 @@ describe('Button', () => {
 		expect(right).toHaveClass('opacity-0');
 	});
 
-	// BUG conhecido: {...props} vem depois de disabled={loading || ...} e o sobrescreve.
-	it.fails('loading vence disabled={false}', () => {
+	it('loading vence disabled={false}', () => {
 		render(
 			<Button loading disabled={false}>
 				Salvar

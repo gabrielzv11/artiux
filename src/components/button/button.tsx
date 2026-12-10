@@ -40,9 +40,9 @@ export default function Button({ children, variant, size, loading, ...props }: B
 		<>
 			<RippleContainer>
 				<button
+					{...props}
 					data-loading={loading}
 					disabled={loading || props.disabled}
-					{...props}
 					className={cn(buttonVariants({ variant, size }), props.className)}
 				>
 					{loading ? <CircularProgress /> : children}

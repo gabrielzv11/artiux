@@ -54,10 +54,11 @@ export function IconButton({
 		<>
 			<RippleContainer>
 				<button
+					{...props}
 					data-variant={variant}
 					data-loading={loading}
 					disabled={loading || props.disabled}
-					{...props}
+					type={props.type || 'button'}
 					className={cn('group', variants({ variant, size }), props.className)}
 				>
 					<motion.div

@@ -84,15 +84,13 @@ describe('MultiSelect (desktop)', () => {
 		expect(screen.getByText('kiwi')).toBeInTheDocument();
 	});
 
-	// BUG conhecido: disabled só impede o onClick do Trigger interno; o Popover abre mesmo assim.
-	it.fails('disabled não abre', async () => {
+	it('disabled não abre', async () => {
 		const { user } = setup([], { disabled: true });
 		await user.click(screen.getByText('Selecionar'));
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 	});
 
-	// BUG conhecido: o RippleContainer substitui a ref do Trigger.
-	it.fails('encaminha a ref', () => {
+	it('encaminha a ref', () => {
 		const ref = createRef<HTMLDivElement>();
 		setup([], { ref });
 		expect(ref.current).toBeInstanceOf(HTMLDivElement);
@@ -100,6 +98,13 @@ describe('MultiSelect (desktop)', () => {
 });
 
 describe('MultiSelect (mobile)', () => {
+	it('encaminha a ref', () => {
+		window.innerWidth = 500;
+		const ref = createRef<HTMLDivElement>();
+		setup([], { ref });
+		expect(ref.current).toBeInstanceOf(HTMLDivElement);
+	});
+
 	it('abre o drawer, seleciona, filtra e confirma', async () => {
 		window.innerWidth = 500;
 		const { frutas } = setup([], { title: 'Frutas', description: 'Escolha', maxSelections: 1 });

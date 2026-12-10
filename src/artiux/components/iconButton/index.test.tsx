@@ -31,14 +31,12 @@ describe('IconButton', () => {
 		expect(onClick).not.toHaveBeenCalled();
 	});
 
-	// BUG conhecido: {...props} vem depois de disabled={loading || ...} e o sobrescreve.
-	it.fails('loading vence disabled={false}', () => {
+	it('loading vence disabled={false}', () => {
 		render(<IconButton aria-label='Buscar' icon='search' loading disabled={false} />);
 		expect(button()).toBeDisabled();
 	});
 
-	// BUG conhecido: diferente do Button, não define type e acaba submetendo formulários.
-	it.fails('type é button por padrão', () => {
+	it('type é button por padrão', () => {
 		render(<IconButton aria-label='Buscar' icon='search' />);
 		expect(button()).toHaveAttribute('type', 'button');
 	});

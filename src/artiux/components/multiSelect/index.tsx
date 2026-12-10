@@ -398,7 +398,7 @@ function MultiSelectDesktop({
 	}, [open]);
 
 	return (
-		<PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
+		<PopoverPrimitive.Root open={open} onOpenChange={(next) => setOpen(next && !disabled)}>
 			<PopoverPrimitive.Trigger asChild>
 				<span className='block w-full'>
 					<RippleContainer>
