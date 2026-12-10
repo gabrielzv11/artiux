@@ -164,17 +164,22 @@ function RadioGroup({
 			const prevKey = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft';
 			if (![nextKey, prevKey].includes(event.key)) return;
 
-			const values = Array.from(itemsRef.current.keys());
+			// O selecionado entra mesmo desabilitado: é o ponto de partida da navegação.
+			const values = Array.from(itemsRef.current.keys()).filter(
+				(itemValue) => itemValue === currentValue || !itemsRef.current.get(itemValue)?.disabled
+			);
 			if (values.length === 0) return;
 
 			const currentIndex = currentValue ? values.indexOf(currentValue) : -1;
 			const delta = event.key === nextKey ? 1 : -1;
-			const nextIndex = (currentIndex + delta + values.length) % values.length;
+			const nextIndex = currentIndex === -1 && delta === -1 ? values.length - 1 : (currentIndex + delta + values.length) % values.length;
 			const nextValue = values[nextIndex];
+			const nextNode = itemsRef.current.get(nextValue);
+			if (!nextNode || nextNode.disabled) return;
 
 			event.preventDefault();
 			setValue(nextValue);
-			itemsRef.current.get(nextValue)?.focus();
+			nextNode.focus();
 		},
 		[currentValue, disabled, onKeyDown, orientation, setValue]
 	);

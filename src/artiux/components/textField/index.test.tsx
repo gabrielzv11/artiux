@@ -112,17 +112,23 @@ describe('TextField', () => {
 		});
 	});
 
-	// BUG conhecido: com control, o onChange recebido é descartado.
-	it.fails('chama onChange também com control', () => {
+	it('chama onChange também com control', () => {
 		const onChange = vi.fn();
 		setup('', { onChange });
 		fireEvent.change(input(), { target: { value: 'a' } });
 		expect(onChange).toHaveBeenCalled();
 	});
 
-	// BUG conhecido: o ramo com máscara não repassa as props nativas.
-	it.fails('disabled funciona com máscara', () => {
+	it('disabled funciona com máscara', () => {
 		setup('', { mask: '999', disabled: true });
 		expect(input()).toBeDisabled();
+	});
+
+	it.each([{ customType: 'currency' }, { mask: '999' }] as const)('chama onChange uma vez e atualiza o formulário com %o', (props) => {
+		const onChange = vi.fn();
+		const { campo } = setup('', { ...props, onChange });
+		fireEvent.change(input(), { target: { value: '123' } });
+		expect(onChange).toHaveBeenCalledOnce();
+		expect(campo()).toBe('mask' in props ? '123' : 1.23);
 	});
 });

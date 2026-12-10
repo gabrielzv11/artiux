@@ -57,8 +57,7 @@ describe('CheckboxComposeItem', () => {
 		expect(screen.getByRole('img').getAttribute('src')).toContain('foto.png');
 	});
 
-	// BUG conhecido: {...props} vem depois de className e substitui as classes base.
-	it.fails('className é mesclado às classes base', () => {
+	it('className é mesclado às classes base', () => {
 		render(<CheckboxComposeItem title='Plano' className='extra' />);
 		expect(checkbox()).toHaveClass('extra', 'rounded-3xl');
 	});

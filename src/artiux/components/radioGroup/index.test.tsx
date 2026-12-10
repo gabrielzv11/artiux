@@ -101,17 +101,34 @@ describe('RadioGroup', () => {
 		expect(() => render(<RadioGroupItem value='a' />)).toThrow('RadioGroupItem must be used within a RadioGroup');
 	});
 
-	// BUG conhecido: a navegação por setas não pula itens desabilitados.
-	it.fails('setas pulam item disabled', () => {
+	it('setas pulam item disabled', () => {
 		setup({ defaultValue: 'a' }, 'b');
 		press('ArrowDown');
 		expect(radio('c')).toBeChecked();
 	});
 
-	// BUG conhecido: sem seleção, seta para trás calcula índice -2 e cai no penúltimo.
-	it.fails('sem seleção, ArrowUp vai para o último', () => {
+	it('sem seleção, ArrowUp vai para o último', () => {
 		setup();
 		press('ArrowUp');
 		expect(radio('c')).toBeChecked();
+	});
+
+	it('com o selecionado desabilitado, navega a partir dele', () => {
+		setup({ defaultValue: 'b' }, 'b');
+		press('ArrowDown');
+		expect(radio('c')).toBeChecked();
+	});
+
+	it('com todos desabilitados, as setas não fazem nada', () => {
+		const onValueChange = vi.fn();
+		render(
+			<RadioGroup defaultValue='a' onValueChange={onValueChange}>
+				<RadioGroupItem value='a' aria-label='a' disabled />
+				<RadioGroupItem value='b' aria-label='b' disabled />
+			</RadioGroup>
+		);
+		press('ArrowDown');
+		press('ArrowUp');
+		expect(onValueChange).not.toHaveBeenCalled();
 	});
 });
