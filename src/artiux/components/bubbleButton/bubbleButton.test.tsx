@@ -60,8 +60,7 @@ describe('BubbleButton', () => {
 		expect(button()).toHaveClass('extra');
 	});
 
-	// BUG conhecido: só onClick, disabled e className chegam ao <button>.
-	it.fails('repassa atributos nativos', () => {
+	it('repassa atributos nativos', () => {
 		render(
 			<BubbleButton loading={false} aria-label='Estourar bolhas'>
 				Estourar

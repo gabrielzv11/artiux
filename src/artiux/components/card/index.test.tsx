@@ -42,8 +42,7 @@ describe('Card', () => {
 		expect(screen.getByText('Descrição')).toHaveClass('text-xs');
 	});
 
-	// BUG conhecido: CardDescription descarta props.className.
-	it.fails('CardDescription mescla className', () => {
+	it('CardDescription mescla className', () => {
 		render(<CardDescription className='extra'>Descrição</CardDescription>);
 		expect(screen.getByText('Descrição')).toHaveClass('extra');
 	});

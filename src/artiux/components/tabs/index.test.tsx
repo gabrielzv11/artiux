@@ -37,14 +37,12 @@ describe('Tabs', () => {
 		expect(screen.getByText('Conteúdo da prévia')).toBeInTheDocument();
 	});
 
-	// BUG conhecido: a aba fica destacada, mas o conteúdo continua sendo o da primeira.
-	it.fails('defaultValue mostra o conteúdo da aba', () => {
+	it('defaultValue mostra o conteúdo da aba', () => {
 		render(<Tabs tabs={tabs} defaultValue='codigo' />);
 		expect(screen.getByText('Conteúdo do código')).toBeInTheDocument();
 	});
 
-	// BUG conhecido (acessibilidade): só reage a onPointerUp.
-	it.fails('troca de aba pelo teclado', async () => {
+	it('troca de aba pelo teclado', async () => {
 		const user = userEvent.setup();
 		render(<Tabs tabs={tabs} />);
 		tab('Código').focus();
