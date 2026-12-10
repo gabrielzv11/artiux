@@ -1,12 +1,12 @@
 'use client';
 
-import { forwardRef, useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
-import { useOutsideClick } from '@/hook/useOutsideClick';
 import { cn } from '@/lib/utils';
 
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Dialog as DialogPrimitive } from 'radix-ui';
 
 interface DialogProps extends React.HTMLAttributes<HTMLDivElement> {
 	open: boolean;
@@ -14,52 +14,79 @@ interface DialogProps extends React.HTMLAttributes<HTMLDivElement> {
 	closeButton?: boolean;
 }
 
-export default function Dialog({ closeButton, open, onClose, children, ...props }: DialogProps) {
-	const modalRef = useRef<HTMLDivElement>(null) as React.RefObject<HTMLDivElement>;
-	useOutsideClick(modalRef, () => onClose());
+export default function Dialog({ closeButton, open, onClose, children, className, ...props }: DialogProps) {
+	const previousFocus = useRef<Element | null>(null);
 
-	useEffect(() => {
-		if (!open) return;
-
-		document.body.style.overflow = 'hidden';
-		return () => {
-			document.body.style.overflow = 'auto';
-		};
+	// Sem DialogPrimitive.Trigger, o Radix não sabe para onde devolver o foco ao fechar.
+	useLayoutEffect(() => {
+		if (open) previousFocus.current = document.activeElement;
 	}, [open]);
 
 	return (
-		<AnimatePresence>
-			{open && (
-				<motion.div
-					className='fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-[4px] transition-all'
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					exit={{ opacity: 0 }}
-					transition={{ duration: 0.2 }}
-				>
-					<Wrapper
-						ref={modalRef}
-						className='bg-card text-card-foreground border-border relative w-full max-w-lg rounded-lg border p-4 shadow-2xl'
-					>
-						{closeButton && (
-							<div className='text-foreground absolute top-4 right-4 cursor-pointer rounded-full p-1 transition-colors'>
-								<X size={16} onClick={onClose} />
-							</div>
-						)}
+		<DialogPrimitive.Root open={open} onOpenChange={(next) => !next && onClose()}>
+			<AnimatePresence>
+				{/* forceMount: quem desmonta é o AnimatePresence, depois da animação de saída. */}
+				{open && (
+					<DialogPrimitive.Portal forceMount>
+						<DialogPrimitive.Overlay asChild forceMount>
+							<motion.div
+								className='fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-[4px] transition-all'
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: 0.2 }}
+							>
+								<DialogPrimitive.Content
+									asChild
+									forceMount
+									aria-describedby={undefined}
+									onCloseAutoFocus={(event) => {
+										event.preventDefault();
+										if (previousFocus.current instanceof HTMLElement) previousFocus.current.focus();
+									}}
+									{...props}
+								>
+									<motion.div
+										className={cn(
+											'bg-card text-card-foreground border-border relative w-full max-w-lg rounded-lg border p-4 shadow-2xl outline-none',
+											className
+										)}
+										initial={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.2 }}
+										viewport={{ once: true }}
+										animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
+										exit={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.5 }}
+										transition={{
+											type: 'spring',
+											bounce: 0.4,
+											duration: 0.5,
+										}}
+									>
+										{closeButton && (
+											<DialogPrimitive.Close
+												aria-label='Fechar'
+												className='text-foreground absolute top-4 right-4 cursor-pointer rounded-full p-1 transition-colors'
+											>
+												<X size={16} />
+											</DialogPrimitive.Close>
+										)}
 
-						{children}
-					</Wrapper>
-				</motion.div>
-			)}
-		</AnimatePresence>
+										{children}
+									</motion.div>
+								</DialogPrimitive.Content>
+							</motion.div>
+						</DialogPrimitive.Overlay>
+					</DialogPrimitive.Portal>
+				)}
+			</AnimatePresence>
+		</DialogPrimitive.Root>
 	);
 }
 
-const Title = ({ children }: { children: React.ReactNode }) => {
+const Title = ({ children, className }: { children: React.ReactNode; className?: string }) => {
 	return (
-		<>
-			<h3 className='text-lg leading-none font-semibold tracking-tight'>{children}</h3>
-		</>
+		<DialogPrimitive.Title asChild>
+			<h3 className={cn('text-lg leading-none font-semibold tracking-tight', className)}>{children}</h3>
+		</DialogPrimitive.Title>
 	);
 };
 
@@ -87,27 +114,3 @@ Dialog.Header = Header;
 Dialog.Title = Title;
 Dialog.Body = Body;
 Dialog.Footer = Footer;
-
-interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-const Wrapper = forwardRef<HTMLDivElement, ContainerProps>(({ children, ...props }, ref) => {
-	return (
-		<>
-			<motion.div
-				ref={ref}
-				className={cn('', props.className)}
-				initial={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.2 }}
-				viewport={{ once: true }}
-				animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
-				exit={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.5 }}
-				transition={{
-					type: 'spring',
-					bounce: 0.4,
-					duration: 0.5,
-				}}
-			>
-				{children}
-			</motion.div>
-		</>
-	);
-});
