@@ -9,6 +9,7 @@ import checkboxCompose from '@/assets/components/checkboxCompose.png';
 import circularProgress from '@/assets/components/circularProgress.png';
 import dialog from '@/assets/components/dialog.png';
 import drawer from '@/assets/components/drawer.png';
+import dropdownMenu from '@/assets/components/dropdownMenu.png';
 import icon from '@/assets/components/icon.png';
 import iconButton from '@/assets/components/iconButton.png';
 import inputNumber from '@/assets/components/inputNumber.png';
@@ -88,6 +89,12 @@ export default function Page() {
 						description='Um painel deslizante para conteúdo ou ações contextuais'
 						image={drawer}
 						href={'/components/drawer'}
+					/>
+					<ComponentCard
+						title='Dropdown Menu'
+						description='Um menu de ações animado, aberto por botão ou clique direito'
+						image={dropdownMenu}
+						href={'/components/dropdownMenu'}
 					/>
 					<ComponentCard title='Icons' description='Centenas de ícones SVG, acessados por nome' image={icon} href={'/components/icons'} />
 					<ComponentCard

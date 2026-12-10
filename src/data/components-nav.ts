@@ -15,6 +15,7 @@ export const componentsNavItems: ComponentNavItem[] = [
 	{ label: 'Circular Progress', href: '/components/circularProgress' },
 	{ label: 'Dialog', href: '/components/dialog' },
 	{ label: 'Drawer', href: '/components/drawer' },
+	{ label: 'Dropdown Menu', href: '/components/dropdownMenu' },
 	{ label: 'Icon Button', href: '/components/iconButton' },
 	{ label: 'Icons', href: '/components/icons' },
 	{ label: 'Input Number', href: '/components/inputNumber' },
