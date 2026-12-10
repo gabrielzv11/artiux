@@ -58,11 +58,11 @@ export function Button({
 		<>
 			<RippleContainer>
 				<button
+					{...props}
 					data-variant={variant}
 					data-loading={loading}
 					disabled={loading || props.disabled}
 					type={props.type || 'button'}
-					{...props}
 					className={cn('group', textVariants({ typography }), buttonVariants({ variant, size }), props.className)}
 				>
 					<motion.div

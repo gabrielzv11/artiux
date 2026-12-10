@@ -38,8 +38,7 @@ describe('RippleContainer', () => {
 		expect(ripples()).toHaveLength(0);
 	});
 
-	// BUG conhecido: cloneElement troca a ref do filho pela interna.
-	it.fails('preserva a ref do filho', () => {
+	it('preserva a ref do filho', () => {
 		const ref = createRef<HTMLButtonElement>();
 		render(
 			<RippleContainer>
@@ -47,5 +46,33 @@ describe('RippleContainer', () => {
 			</RippleContainer>
 		);
 		expect(ref.current).toBe(screen.getByRole('button'));
+	});
+
+	it('ref de callback: não reanexa a cada onda e respeita o cleanup', () => {
+		const cleanup = vi.fn();
+		const ref = vi.fn(() => cleanup);
+		const { unmount } = render(
+			<RippleContainer>
+				<button ref={ref}>Clique</button>
+			</RippleContainer>
+		);
+		fireEvent.click(screen.getByRole('button'));
+		expect(ripples()).toHaveLength(1);
+		expect(ref).toHaveBeenCalledTimes(1);
+		unmount();
+		expect(ref).toHaveBeenCalledTimes(1);
+		expect(cleanup).toHaveBeenCalledTimes(1);
+	});
+
+	it('ref de callback sem cleanup recebe null ao desmontar', () => {
+		const ref = vi.fn((_: HTMLButtonElement | null) => {});
+		const { unmount } = render(
+			<RippleContainer>
+				<button ref={ref}>Clique</button>
+			</RippleContainer>
+		);
+		unmount();
+		expect(ref).toHaveBeenCalledTimes(2);
+		expect(ref).toHaveBeenLastCalledWith(null);
 	});
 });

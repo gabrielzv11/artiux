@@ -37,6 +37,23 @@ export function RippleContainer({ color = 'rgba(56, 56, 56, 0.4)', children }: R
 		}, 850);
 	}, []);
 
+	const childRef: React.Ref<HTMLElement> | undefined = children?.props?.ref;
+	const mergedRef = useCallback(
+		(node: HTMLElement | null) => {
+			containerRef.current = node;
+			const cleanup = typeof childRef === 'function' ? childRef(node) : undefined;
+			if (childRef && typeof childRef === 'object') childRef.current = node;
+
+			return () => {
+				containerRef.current = null;
+				if (typeof cleanup === 'function') cleanup();
+				else if (typeof childRef === 'function') childRef(null);
+				else if (childRef) childRef.current = null;
+			};
+		},
+		[childRef]
+	);
+
 	const mergeClasses = (childClassName?: string, extraClassName?: string) => [childClassName, extraClassName].filter(Boolean).join(' ');
 
 	const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -51,7 +68,7 @@ export function RippleContainer({ color = 'rgba(56, 56, 56, 0.4)', children }: R
 	const child = children as React.ReactElement<any, any>;
 
 	return React.cloneElement(child, {
-		ref: containerRef,
+		ref: mergedRef,
 		onClick: handleClick,
 		className: mergeClasses(child.props.className, 'relative overflow-hidden'),
 		children: (
