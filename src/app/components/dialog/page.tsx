@@ -95,6 +95,7 @@ const propRows = [
 	{ property: 'open', type: 'boolean', description: 'Controla se o dialog está visível.' },
 	{ property: 'onClose', type: '() => void', description: 'Chamado ao clicar fora do dialog, apertar Esc ou usar o botão de fechar.' },
 	{ property: 'closeButton', type: 'boolean', default: 'false', description: 'Exibe um botão de fechar no canto superior direito.' },
+	{ property: 'closeOnOutsideClick', type: 'boolean', default: 'true', description: 'Se false, clicar fora não fecha o dialog.' },
 	{
 		property: 'className',
 		type: 'string',
@@ -121,9 +122,10 @@ interface DialogProps extends React.HTMLAttributes<HTMLDivElement> {
 	open: boolean;
 	onClose: () => void;
 	closeButton?: boolean;
+	closeOnOutsideClick?: boolean;
 }
 
-export default function Dialog({ closeButton, open, onClose, children, className, ...props }: DialogProps) {
+export default function Dialog({ closeButton, closeOnOutsideClick = true, open, onClose, children, className, ...props }: DialogProps) {
 	const previousFocus = useRef<Element | null>(null);
 
 	// Sem DialogPrimitive.Trigger, o Radix não sabe para onde devolver o foco ao fechar.
@@ -149,6 +151,7 @@ export default function Dialog({ closeButton, open, onClose, children, className
 									asChild
 									forceMount
 									aria-describedby={undefined}
+									onPointerDownOutside={(event) => !closeOnOutsideClick && event.preventDefault()}
 									onCloseAutoFocus={(event) => {
 										event.preventDefault();
 										if (previousFocus.current instanceof HTMLElement) previousFocus.current.focus();

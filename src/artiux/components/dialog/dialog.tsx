@@ -12,9 +12,10 @@ interface DialogProps extends React.HTMLAttributes<HTMLDivElement> {
 	open: boolean;
 	onClose: () => void;
 	closeButton?: boolean;
+	closeOnOutsideClick?: boolean;
 }
 
-export default function Dialog({ closeButton, open, onClose, children, className, ...props }: DialogProps) {
+export default function Dialog({ closeButton, closeOnOutsideClick = true, open, onClose, children, className, ...props }: DialogProps) {
 	const previousFocus = useRef<Element | null>(null);
 
 	// Sem DialogPrimitive.Trigger, o Radix não sabe para onde devolver o foco ao fechar.
@@ -40,6 +41,7 @@ export default function Dialog({ closeButton, open, onClose, children, className
 									asChild
 									forceMount
 									aria-describedby={undefined}
+									onPointerDownOutside={(event) => !closeOnOutsideClick && event.preventDefault()}
 									onCloseAutoFocus={(event) => {
 										event.preventDefault();
 										if (previousFocus.current instanceof HTMLElement) previousFocus.current.focus();

@@ -44,6 +44,15 @@ describe('Dialog', () => {
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 
+	it('closeOnOutsideClick={false} não fecha ao clicar fora, mas fecha com Esc', async () => {
+		const { onClose } = setup({ closeOnOutsideClick: false });
+		await new Promise((resolve) => setTimeout(resolve));
+		await userEvent.click(screen.getByRole('dialog').parentElement!);
+		expect(onClose).not.toHaveBeenCalled();
+		await userEvent.keyboard('{Escape}');
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+
 	it('fecha com Esc', async () => {
 		const { onClose } = setup();
 		await userEvent.keyboard('{Escape}');
