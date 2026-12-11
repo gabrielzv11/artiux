@@ -15,7 +15,7 @@ interface DialogProps extends React.HTMLAttributes<HTMLDivElement> {
 	closeOnOutsideClick?: boolean;
 }
 
-export default function Dialog({ closeButton, closeOnOutsideClick = true, open, onClose, children, className, ...props }: DialogProps) {
+export function Dialog({ closeButton, closeOnOutsideClick = true, open, onClose, children, className, ...props }: DialogProps) {
 	const previousFocus = useRef<Element | null>(null);
 
 	// Sem DialogPrimitive.Trigger, o Radix não sabe para onde devolver o foco ao fechar.
@@ -84,35 +84,30 @@ export default function Dialog({ closeButton, closeOnOutsideClick = true, open, 
 	);
 }
 
-const Title = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+export function DialogTitle({ children, className }: { children: React.ReactNode; className?: string }) {
 	return (
 		<DialogPrimitive.Title asChild>
 			<h3 className={cn('text-lg leading-none font-semibold tracking-tight', className)}>{children}</h3>
 		</DialogPrimitive.Title>
 	);
-};
+}
 
-const Header = ({ children }: { children: React.ReactNode }) => {
+export function DialogHeader({ children }: { children: React.ReactNode }) {
 	return (
 		<>
 			<div className='flex items-center pb-4'>{children}</div>
 		</>
 	);
-};
+}
 
-const Body = ({ children }: { children: React.ReactNode }) => {
+export function DialogBody({ children }: { children: React.ReactNode }) {
 	return <div className='block py-2'>{children}</div>;
-};
+}
 
-const Footer = ({ children }: { children: React.ReactNode }) => {
+export function DialogFooter({ children }: { children: React.ReactNode }) {
 	return (
 		<>
 			<div className='flex items-center justify-end pt-4'>{children}</div>
 		</>
 	);
-};
-
-Dialog.Header = Header;
-Dialog.Title = Title;
-Dialog.Body = Body;
-Dialog.Footer = Footer;
+}

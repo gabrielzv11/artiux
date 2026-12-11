@@ -2,17 +2,17 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import Dialog from './dialog';
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '.';
 
 function setup(props: Partial<React.ComponentProps<typeof Dialog>> = {}) {
 	const onClose = vi.fn();
 	const element = (open: boolean) => (
 		<Dialog open={open} onClose={onClose} {...props}>
-			<Dialog.Header>
-				<Dialog.Title>Título</Dialog.Title>
-			</Dialog.Header>
-			<Dialog.Body>Corpo</Dialog.Body>
-			<Dialog.Footer>Rodapé</Dialog.Footer>
+			<DialogHeader>
+				<DialogTitle>Título</DialogTitle>
+			</DialogHeader>
+			<DialogBody>Corpo</DialogBody>
+			<DialogFooter>Rodapé</DialogFooter>
 		</Dialog>
 	);
 	return { onClose, element, ...render(element(true)) };
