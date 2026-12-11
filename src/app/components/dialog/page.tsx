@@ -2,7 +2,7 @@
 
 import { Aside } from '@/artiux/components/aside';
 import { Button } from '@/artiux/components/button';
-import Dialog from '@/artiux/components/dialog/dialog';
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '@/artiux/components/dialog';
 import CopyCode from '@/components/copyCode/copyCode';
 import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlSwitch, Customize } from '@/components/customize/customize';
@@ -19,12 +19,13 @@ const asideItems = [
 export default function DialogComponent() {
 	const [open, setOpen] = useState(false);
 	const [closeButton, setCloseButton] = useState(false);
+	const [closeOnOutsideClick, setCloseOnOutsideClick] = useState(true);
 
-	const props = [closeButton ? 'closeButton' : null].filter(Boolean).join(' ');
+	const props = [closeButton ? 'closeButton' : null, closeOnOutsideClick ? null : 'closeOnOutsideClick={false}'].filter(Boolean).join(' ');
 
 	const codePreview = `
 import { Button } from '@/artiux/components/button';
-import Dialog from '@/artiux/components/dialog/dialog';
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '@/artiux/components/dialog';
 import { useState } from 'react';
 
 const [open, setOpen] = useState(false);
@@ -33,15 +34,15 @@ const [open, setOpen] = useState(false);
 	Mostrar Dialog
 </Button>
 <Dialog open={open} onClose={() => setOpen(false)}${props ? ` ${props}` : ''}>
-	<Dialog.Header>
-		<Dialog.Title>Titulo</Dialog.Title>
-	</Dialog.Header>
-	<Dialog.Body>
+	<DialogHeader>
+		<DialogTitle>Titulo</DialogTitle>
+	</DialogHeader>
+	<DialogBody>
 		<p>Corpo do Dialog</p>
-	</Dialog.Body>
-	<Dialog.Footer>
+	</DialogBody>
+	<DialogFooter>
 		<Button onClick={() => setOpen(false)}>Fechar</Button>
-	</Dialog.Footer>
+	</DialogFooter>
 </Dialog>
 					`;
 
@@ -59,16 +60,16 @@ const [open, setOpen] = useState(false);
 						<Button className='w-max' onClick={() => setOpen(true)}>
 							Mostrar Dialog
 						</Button>
-						<Dialog open={open} onClose={() => setOpen(false)} closeButton={closeButton}>
-							<Dialog.Header>
-								<Dialog.Title>Titulo</Dialog.Title>
-							</Dialog.Header>
-							<Dialog.Body>
+						<Dialog open={open} onClose={() => setOpen(false)} closeButton={closeButton} closeOnOutsideClick={closeOnOutsideClick}>
+							<DialogHeader>
+								<DialogTitle>Titulo</DialogTitle>
+							</DialogHeader>
+							<DialogBody>
 								<p>Corpo do Dialog</p>
-							</Dialog.Body>
-							<Dialog.Footer>
+							</DialogBody>
+							<DialogFooter>
 								<Button onClick={() => setOpen(false)}>Fechar</Button>
-							</Dialog.Footer>
+							</DialogFooter>
 						</Dialog>
 					</PreviewCode>
 				</section>
@@ -77,6 +78,7 @@ const [open, setOpen] = useState(false);
 					<Customize>
 						<ControlSwitch label='Aberto' checked={open} onChange={setOpen} />
 						<ControlSwitch label='Botão fechar' checked={closeButton} onChange={setCloseButton} />
+						<ControlSwitch label='Fechar ao clicar fora' checked={closeOnOutsideClick} onChange={setCloseOnOutsideClick} />
 					</Customize>
 				</section>
 
@@ -87,7 +89,7 @@ const [open, setOpen] = useState(false);
 				<section id='code' className='my-8 scroll-mt-24'>
 					<h3 className='text-2xl font-bold'>Instalação:</h3>
 					<div className='mt-4 place-content-start'>
-						<CopyCode installs='yarn add motion lucide-react' code={dialogCode} fileName='artiux/components/dialog.tsx' />
+						<CopyCode installs='yarn add motion lucide-react radix-ui' code={dialogCode} fileName='artiux/components/dialog/index.tsx' />
 					</div>
 				</section>
 			</div>
@@ -99,124 +101,132 @@ const [open, setOpen] = useState(false);
 
 const propRows = [
 	{ property: 'open', type: 'boolean', description: 'Controla se o dialog está visível.' },
-	{ property: 'onClose', type: '() => void', description: 'Chamado ao clicar fora do dialog para fechá-lo.' },
+	{ property: 'onClose', type: '() => void', description: 'Chamado ao clicar fora do dialog, apertar Esc ou usar o botão de fechar.' },
 	{ property: 'closeButton', type: 'boolean', default: 'false', description: 'Exibe um botão de fechar no canto superior direito.' },
-	{ property: 'Dialog.Header', type: 'React.HTMLAttributes<HTMLDivElement>', description: 'Container do cabeçalho do dialog.' },
-	{ property: 'Dialog.Title', type: 'React.HTMLAttributes<HTMLHeadingElement>', description: 'Título do dialog.' },
-	{ property: 'Dialog.Body', type: 'React.HTMLAttributes<HTMLDivElement>', description: 'Container do corpo/conteúdo do dialog.' },
-	{ property: 'Dialog.Footer', type: 'React.HTMLAttributes<HTMLDivElement>', description: 'Container do rodapé, geralmente com ações.' },
+	{ property: 'closeOnOutsideClick', type: 'boolean', default: 'true', description: 'Se false, clicar fora não fecha o dialog.' },
+	{
+		property: 'className',
+		type: 'string',
+		description: 'Classes do painel, mescladas às padrão. As demais props de div também vão para ele.',
+	},
+	{ property: 'DialogHeader', type: 'React.HTMLAttributes<HTMLDivElement>', description: 'Container do cabeçalho do dialog.' },
+	{ property: 'DialogTitle', type: 'React.HTMLAttributes<HTMLHeadingElement>', description: 'Título do dialog.' },
+	{ property: 'DialogBody', type: 'React.HTMLAttributes<HTMLDivElement>', description: 'Container do corpo/conteúdo do dialog.' },
+	{ property: 'DialogFooter', type: 'React.HTMLAttributes<HTMLDivElement>', description: 'Container do rodapé, geralmente com ações.' },
 ];
 
 const dialogCode = `
 'use client';
 
-import { forwardRef, useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
-import { useOutsideClick } from '@/hook/useOutsideClick';
 import { cn } from '@/lib/utils';
 
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Dialog as DialogPrimitive } from 'radix-ui';
 
 interface DialogProps extends React.HTMLAttributes<HTMLDivElement> {
 	open: boolean;
 	onClose: () => void;
 	closeButton?: boolean;
+	closeOnOutsideClick?: boolean;
 }
 
-export default function Dialog({ closeButton, open, onClose, children, ...props }: DialogProps) {
-	const modalRef = useRef<HTMLDivElement>(null) as React.RefObject<HTMLDivElement>;
-	useOutsideClick(modalRef, () => onClose());
+export function Dialog({ closeButton, closeOnOutsideClick = true, open, onClose, children, className, ...props }: DialogProps) {
+	const previousFocus = useRef<Element | null>(null);
 
-	useEffect(() => {
-		if (!open) return;
-
-		document.body.style.overflow = 'hidden';
-		return () => {
-			document.body.style.overflow = 'auto';
-		};
+	// Sem DialogPrimitive.Trigger, o Radix não sabe para onde devolver o foco ao fechar.
+	useLayoutEffect(() => {
+		if (open) previousFocus.current = document.activeElement;
 	}, [open]);
 
 	return (
-		<>
-			{open && (
-				<div className='fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/30 p-4 transition-all'>
-					<AnimatePresence>
-						{open && (
-							<Wrapper
-								ref={modalRef}
-								className='bg-card text-card-foreground border-border relative w-full max-w-lg rounded-lg border p-4 shadow-2xl'
+		<DialogPrimitive.Root open={open} onOpenChange={(next) => !next && onClose()}>
+			<AnimatePresence>
+				{/* forceMount: quem desmonta é o AnimatePresence, depois da animação de saída. */}
+				{open && (
+					<DialogPrimitive.Portal forceMount>
+						<DialogPrimitive.Overlay asChild forceMount>
+							<motion.div
+								className='fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-[4px] transition-all'
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: 0.2 }}
 							>
-								{closeButton && (
-									<div className='text-foreground absolute right-4 top-4 cursor-pointer rounded-full p-1 transition-colors'>
-										<X size={16} onClick={onClose} />
-									</div>
-								)}
+								<DialogPrimitive.Content
+									asChild
+									forceMount
+									aria-describedby={undefined}
+									onPointerDownOutside={(event) => !closeOnOutsideClick && event.preventDefault()}
+									onCloseAutoFocus={(event) => {
+										event.preventDefault();
+										if (previousFocus.current instanceof HTMLElement) previousFocus.current.focus();
+									}}
+									{...props}
+								>
+									<motion.div
+										className={cn(
+											'bg-card text-card-foreground border-border relative w-full max-w-lg rounded-lg border p-4 shadow-2xl outline-none',
+											className
+										)}
+										initial={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.2 }}
+										viewport={{ once: true }}
+										animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
+										exit={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.5 }}
+										transition={{
+											type: 'spring',
+											bounce: 0.4,
+											duration: 0.5,
+										}}
+									>
+										{closeButton && (
+											<DialogPrimitive.Close
+												aria-label='Fechar'
+												className='text-foreground absolute top-4 right-4 cursor-pointer rounded-full p-1 transition-colors'
+											>
+												<X size={16} />
+											</DialogPrimitive.Close>
+										)}
 
-								{children}
-							</Wrapper>
-						)}
-					</AnimatePresence>
-				</div>
-			)}
-		</>
+										{children}
+									</motion.div>
+								</DialogPrimitive.Content>
+							</motion.div>
+						</DialogPrimitive.Overlay>
+					</DialogPrimitive.Portal>
+				)}
+			</AnimatePresence>
+		</DialogPrimitive.Root>
 	);
 }
 
-const Title = ({ children }: { children: React.ReactNode }) => {
+export function DialogTitle({ children, className }: { children: React.ReactNode; className?: string }) {
 	return (
-		<>
-			<h3 className='text-lg font-semibold leading-none tracking-tight'>{children}</h3>
-		</>
+		<DialogPrimitive.Title asChild>
+			<h3 className={cn('text-lg leading-none font-semibold tracking-tight', className)}>{children}</h3>
+		</DialogPrimitive.Title>
 	);
-};
+}
 
-const Header = ({ children }: { children: React.ReactNode }) => {
+export function DialogHeader({ children }: { children: React.ReactNode }) {
 	return (
 		<>
 			<div className='flex items-center pb-4'>{children}</div>
 		</>
 	);
-};
+}
 
-const Body = ({ children }: { children: React.ReactNode }) => {
+export function DialogBody({ children }: { children: React.ReactNode }) {
 	return <div className='block py-2'>{children}</div>;
-};
+}
 
-const Footer = ({ children }: { children: React.ReactNode }) => {
+export function DialogFooter({ children }: { children: React.ReactNode }) {
 	return (
 		<>
 			<div className='flex items-center justify-end pt-4'>{children}</div>
 		</>
 	);
-};
-
-Dialog.Header = Header;
-Dialog.Title = Title;
-Dialog.Body = Body;
-Dialog.Footer = Footer;
-
-interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-const Wrapper = forwardRef<HTMLDivElement, ContainerProps>(({ children, ...props }, ref) => {
-	return (
-		<>
-			<motion.div
-				ref={ref}
-				className={cn('', props.className)}
-				initial={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.2 }}
-				viewport={{ once: true }}
-				animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
-				exit={{ opacity: 0.3, scaleX: 0.9, scaleY: 0.5 }}
-				transition={{
-					type: 'spring',
-					bounce: 0.4,
-					duration: 0.5,
-				}}
-			>
-				{children}
-			</motion.div>
-		</>
-	);
-});
+}
 `;

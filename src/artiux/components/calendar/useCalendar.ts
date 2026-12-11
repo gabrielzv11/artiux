@@ -15,11 +15,29 @@ interface CalendarState {
 
 export type CalendarStore = ReturnType<typeof createCalendarStore>;
 
-export function createCalendarStore() {
-	return createStore<CalendarState>((set, get) => ({
+export function getNextSelection(
+	{ range, startDate, endDate }: Pick<CalendarState, 'range' | 'startDate' | 'endDate'>,
+	date: Date
+): Pick<CalendarState, 'startDate' | 'endDate'> {
+	const selected = dayjs(date).startOf('day');
+
+	// Seleção única, primeira data do intervalo ou recomeço de um intervalo completo
+	if (!range || !startDate || endDate) {
+		return { startDate: selected.toDate(), endDate: null };
+	}
+
+	const start = dayjs(startDate).startOf('day');
+
+	return selected.isBefore(start)
+		? { startDate: selected.toDate(), endDate: start.toDate() }
+		: { startDate: start.toDate(), endDate: selected.toDate() };
+}
+
+export function createCalendarStore(initial: Partial<Pick<CalendarState, 'startDate' | 'endDate'>> = {}) {
+	return createStore<CalendarState>((set) => ({
 		range: true,
-		startDate: null,
-		endDate: null,
+		startDate: initial.startDate ?? null,
+		endDate: initial.endDate ?? null,
 
 		setRange: (value) =>
 			set((state) => {
@@ -33,44 +51,7 @@ export function createCalendarStore() {
 				return { range: true };
 			}),
 
-		selectDate: (date) => {
-			const { range, startDate, endDate } = get();
-
-			const selected = dayjs(date).startOf('day');
-
-			// 🔹 SINGLE
-			if (!range) {
-				set({
-					startDate: selected.toDate(),
-					endDate: null,
-				});
-				return;
-			}
-
-			// 🔹 PRIMEIRA SELEÇÃO
-			if (!startDate || (startDate && endDate)) {
-				set({
-					startDate: selected.toDate(),
-					endDate: null,
-				});
-				return;
-			}
-
-			// 🔹 SEGUNDA SELEÇÃO
-			const start = dayjs(startDate).startOf('day');
-
-			if (selected.isBefore(start)) {
-				set({
-					startDate: selected.toDate(),
-					endDate: start.toDate(),
-				});
-			} else {
-				set({
-					startDate: start.toDate(),
-					endDate: selected.toDate(),
-				});
-			}
-		},
+		selectDate: (date) => set((state) => getNextSelection(state, date)),
 
 		reset: () =>
 			set({

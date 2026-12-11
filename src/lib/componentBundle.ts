@@ -21,7 +21,7 @@ const overrides: Record<string, Entry> = {
 	'bubble-button': { files: ['src/artiux/components/bubbleButton/bubbleButton.tsx'], packages: ['lucide-react'] },
 	buttonGroup: { files: [defaultFile('buttonGroup'), BUTTON] },
 	card: { files: [defaultFile('card'), BUTTON] },
-	dialog: { files: ['src/artiux/components/dialog/dialog.tsx', BUTTON] },
+	dialog: { files: [defaultFile('dialog'), BUTTON] },
 	drawer: { files: [defaultFile('drawer'), BUTTON] },
 	dropdownMenu: { files: [defaultFile('dropdownMenu'), BUTTON] },
 	'ripple-container': { files: ['src/artiux/components/rippleContainer/rippleContainer.tsx'] },

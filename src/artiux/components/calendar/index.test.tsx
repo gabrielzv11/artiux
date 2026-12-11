@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Calendar, type CalendarProps } from '.';
@@ -86,9 +87,56 @@ describe('Calendar', () => {
 		expect(button(26).querySelector('[data-selected]')).not.toBeInTheDocument();
 	});
 
-	// BUG conhecido: startDate e endDate estão nas props, mas são ignorados.
-	it.fails('respeita startDate', () => {
+	it('respeita startDate', () => {
 		setup({ startDate: date(22) });
 		expect(button(22)).toHaveClass('bg-primary');
+	});
+
+	it('controlado: notifica o clique, mas só muda quando o pai muda', () => {
+		const { onRangeChange, rerender } = setup({ startDate: date(22) });
+		expect(onRangeChange).not.toHaveBeenCalled();
+
+		fireEvent.click(button(24));
+		expect(onRangeChange).toHaveBeenLastCalledWith(date(24), null);
+		expect(button(22)).toHaveClass('bg-primary');
+		expect(button(24)).not.toHaveClass('bg-primary');
+
+		rerender(<Calendar monthsBefore={0} monthsAfter={0} startDate={date(24)} />);
+		expect(button(24)).toHaveClass('bg-primary');
+		expect(button(22)).not.toHaveClass('bg-primary');
+	});
+
+	it('controlado: null deixa sem seleção, nem hoje', () => {
+		const { container } = setup({ startDate: null });
+		expect(container.querySelector('button.bg-primary')).not.toBeInTheDocument();
+	});
+
+	it('controlado com range: usa as datas do pai para completar o intervalo', () => {
+		function Pai() {
+			const [[start, end], setDates] = useState<[Date | null, Date | null]>([null, null]);
+			return <Calendar range monthsBefore={0} monthsAfter={0} startDate={start} endDate={end} onRangeChange={(s, e) => setDates([s, e])} />;
+		}
+		const { container } = render(<Pai />);
+		fireEvent.click(button(20));
+		fireEvent.click(button(18));
+		expect(button(18)).toHaveClass('bg-primary');
+		expect(button(20)).toHaveClass('bg-primary');
+		expect(container.querySelectorAll('.bg-primary\\/15')).toHaveLength(3);
+	});
+
+	it('não controlado: parte de defaultStartDate e defaultEndDate', () => {
+		const { onRangeChange, container } = setup({ range: true, defaultStartDate: date(18), defaultEndDate: date(20) });
+		expect(onRangeChange).not.toHaveBeenCalled();
+		expect(container.querySelectorAll('.bg-primary\\/15')).toHaveLength(3);
+
+		fireEvent.click(button(25));
+		expect(button(25)).toHaveClass('bg-primary');
+		expect(button(18)).not.toHaveClass('bg-primary');
+	});
+
+	it('não controlado, single: defaultStartDate substitui hoje', () => {
+		setup({ defaultStartDate: date(22) });
+		expect(button(22)).toHaveClass('bg-primary');
+		expect(button(15)).not.toHaveClass('bg-primary');
 	});
 });
