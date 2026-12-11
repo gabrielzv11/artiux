@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Aside } from '@/artiux/components/aside';
 import BubbleButton from '@/artiux/components/bubbleButton/bubbleButton';
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlSlider, ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import { Heart } from 'lucide-react';
@@ -31,6 +32,7 @@ export default function BubbleButtonComponent() {
 		.join(' ');
 
 	const previewCode = `
+import BubbleButton from '@/artiux/components/bubbleButton/bubbleButton';
 import { Heart } from 'lucide-react';
 
 <BubbleButton ${props} bubbleIcon={<Heart size={16} color='white' fill='white' />}>
@@ -44,6 +46,7 @@ import { Heart } from 'lucide-react';
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Bubble Button</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Um botão com animação de SVGs flutuantes ao clicar</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

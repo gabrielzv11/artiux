@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -46,6 +47,7 @@ import { RadioGroup } from '@/artiux/components/radioGroup';
 					<p className='text-muted-foreground mt-4 block text-xl'>
 						Um card de opção de rádio com título, descrição e ação opcionais, para usar dentro de um RadioGroup
 					</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

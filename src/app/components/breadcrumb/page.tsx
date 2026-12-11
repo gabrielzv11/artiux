@@ -6,6 +6,7 @@ import { Aside } from '@/artiux/components/aside';
 import { Breadcrumb } from '@/artiux/components/breadcrumb';
 import Button from '@/components/button/button';
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlDropdown, ControlSlider, ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -77,6 +78,7 @@ import { Breadcrumb } from '@/artiux/components/breadcrumb';
 						menos de dois segmentos, não renderiza nada (com animação de saída). Os botões abaixo simulam navegação sem sair da página —
 						nenhum clique aqui navega de verdade.
 					</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

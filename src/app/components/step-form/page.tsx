@@ -2,6 +2,7 @@
 
 import { Aside } from '@/artiux/components/aside';
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 
 import AnimatedForm from '@/components/animatedForm/animatedForm';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -18,6 +19,7 @@ export default function StepFormComponent() {
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Step Form</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Um provider de formulário com animação passo-a-passo</p>
+					<CopyPrompt usage={previewCode} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

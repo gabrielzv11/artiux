@@ -3,6 +3,7 @@
 import { Aside } from '@/artiux/components/aside';
 import Button from '@/components/button/button';
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { pageAnimation } from '@/components/layout/transitionWrapper/pageAnimation';
 import PreviewCode from '@/components/previewCode/previewCode';
 import { useTransitionRouter } from 'next-view-transitions-gabriel-azv';
@@ -31,6 +32,7 @@ export default function ToLeft() {
 					<p>
 						Também se fez necessário adicionar algumas linhas de <code>CSS</code> no <code>globals.css</code>
 					</p>
+					<CopyPrompt usage={example} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

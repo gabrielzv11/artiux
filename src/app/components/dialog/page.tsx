@@ -4,6 +4,7 @@ import { Aside } from '@/artiux/components/aside';
 import { Button } from '@/artiux/components/button';
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '@/artiux/components/dialog';
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -23,7 +24,9 @@ export default function DialogComponent() {
 	const props = [closeButton ? 'closeButton' : null, closeOnOutsideClick ? null : 'closeOnOutsideClick={false}'].filter(Boolean).join(' ');
 
 	const codePreview = `
+import { Button } from '@/artiux/components/button';
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '@/artiux/components/dialog';
+import { useState } from 'react';
 
 const [open, setOpen] = useState(false);
 
@@ -49,6 +52,7 @@ const [open, setOpen] = useState(false);
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Dialog</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Um Dialog com animação de expansão</p>
+					<CopyPrompt usage={codePreview} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

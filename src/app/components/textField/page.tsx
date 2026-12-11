@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlDropdown, ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -65,6 +66,7 @@ const { control } = useForm({ defaultValues: { padrao: '' } });
 					<p className='text-muted-foreground mt-4 block text-xl'>
 						Um input de texto com máscara, ornamentos, tipos customizados (moeda) e mensagens de ajuda/erro
 					</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

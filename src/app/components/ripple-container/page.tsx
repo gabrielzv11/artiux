@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlColor, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 
@@ -22,7 +23,7 @@ export default function RippleContainerComponent() {
 	const props = [`color='${color}'`].filter(Boolean).join(' ');
 
 	const previewCode = `
-import { RippleContainer } from '@/artiux/components/rippleContainer';
+import { RippleContainer } from '@/artiux/components/rippleContainer/rippleContainer';
 
 <RippleContainer ${props}>
 	<button className='bg-primary text-primary-foreground ml-4 rounded-md px-4 py-2 hover:brightness-95'>
@@ -37,6 +38,7 @@ import { RippleContainer } from '@/artiux/components/rippleContainer';
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Ripple Container</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Container flexível com animação de ripple (útil também para botões)</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>
