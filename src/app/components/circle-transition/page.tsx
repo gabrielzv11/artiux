@@ -4,6 +4,7 @@ import { Aside } from '@/artiux/components/aside';
 import { pageAnimation } from '@/artiux/components/circleTransition';
 import Button from '@/components/button/button';
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import PreviewCode from '@/components/previewCode/previewCode';
 import { useTransitionRouter } from 'next-view-transitions-gabriel-azv';
 
@@ -29,6 +30,7 @@ export default function CircleTransition() {
 						<code> ::view-transition-new(root)</code>. O raio máximo é calculado a partir da distância do ponto de clique até o canto mais
 						distante da tela, garantindo que o círculo cubra toda a viewport.
 					</p>
+					<CopyPrompt usage={example} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

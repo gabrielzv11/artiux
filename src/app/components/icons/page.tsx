@@ -1,6 +1,7 @@
 'use client';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
 
@@ -64,6 +65,7 @@ export default function IconsComponent() {
 						. O nome do ícone (ex: <code>house</code>, <code>chevron-right</code>) carrega só o SVG usado, sob demanda — nenhum ícone não
 						utilizado entra no bundle.
 					</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

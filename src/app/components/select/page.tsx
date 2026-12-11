@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlDropdown, ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -99,6 +100,7 @@ const { control } = useForm({ defaultValues: { status: '' } });
 						Um seletor de opções responsivo: drawer no mobile e dropdown (Radix Select) no desktop, com API composta e suporte a ícone e
 						descrição
 					</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

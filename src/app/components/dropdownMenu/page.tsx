@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlDropdown, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -89,6 +90,7 @@ import { Icon } from '@/artiux/components/icons';
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Dropdown Menu</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Um menu de ações animado, aberto por botão ou clique direito</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

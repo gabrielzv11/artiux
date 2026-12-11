@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlDropdown, ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -42,6 +43,7 @@ export default function DrawerComponent() {
 		.join(' ');
 
 	const dynamicPreviewCode = `
+import { Button } from '@/artiux/components/button';
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/artiux/components/drawer';
 
 <Drawer ${props}>
@@ -72,6 +74,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, Dr
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Drawer</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Um painel deslizante para conteúdo ou ações contextuais</p>
+					<CopyPrompt usage={dynamicPreviewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

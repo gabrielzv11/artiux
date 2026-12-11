@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -24,6 +25,7 @@ export default function CardComponent() {
 	const props = [ripple ? 'ripple' : null].filter(Boolean).join(' ');
 
 	const previewCode = `
+import { Button } from '@/artiux/components/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/artiux/components/card';
 
 <Card ${props} className='max-w-sm'>
@@ -48,6 +50,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Card</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Um container para agrupar conteúdo relacionado</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

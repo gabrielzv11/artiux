@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlDropdown, ControlSwitch, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -52,6 +53,7 @@ import { Badge } from '@/artiux/components/badge';
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Badge</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Uma etiqueta compacta para status, categorias e contadores</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>

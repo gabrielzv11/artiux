@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import CopyCode from '@/components/copyCode/copyCode';
+import { CopyPrompt } from '@/components/copyPrompt/copyPrompt';
 import { ControlDropdown, Customize } from '@/components/customize/customize';
 import { PropsTable } from '@/components/customize/propsTable';
 import PreviewCode from '@/components/previewCode/previewCode';
@@ -38,6 +39,7 @@ import { CircularProgress } from '@/artiux/components/circularProgress';
 				<div>
 					<h1 className='mt-20 text-5xl font-bold'>Circular Progress</h1>
 					<p className='text-muted-foreground mt-4 block text-xl'>Um indicador de carregamento circular animado</p>
+					<CopyPrompt usage={previewCode} props={propRows} />
 				</div>
 
 				<section id='preview' className='my-8 scroll-mt-24'>
