@@ -61,10 +61,11 @@ const packageName = (spec: string) =>
 		.slice(0, spec.startsWith('@') ? 2 : 1)
 		.join('/');
 
-/** Tokens do globals.css que o código usa. Na dúvida inclui: um token a mais não quebra nada, um a menos sim. */
+/** Tokens de src/artiux/styles/tokens.css que o código usa. Na dúvida inclui: um token a mais não quebra nada, um a menos sim. */
 function collectStyles(source: string) {
+	const tokens = read('src/artiux/styles/tokens.css');
 	const globals = read('src/app/globals.css');
-	const block = (start: string) => globals.split(`${start} {`)[1].split('\n}')[0];
+	const block = (start: string) => tokens.split(`${start} {`)[1].split('\n}')[0];
 	const declarations = (css: string) => [...new Set(css.match(/--[\w-]+:[^;]+;/g))];
 	const uses = (name: string) => new RegExp(`(?<!\\w)${name}(?![\\w-])`).test(source);
 
@@ -89,7 +90,7 @@ function collectStyles(source: string) {
 	}
 	if (/\bdark:/.test(source)) head.push('@custom-variant dark (&:is(.dark *));');
 	// getColors monta classes em runtime, que o Tailwind não enxerga sem safelist.
-	if (source.includes('getColors')) head.push(...(globals.match(/^@source inline.*$/gm) ?? []), "@source inline('text-white');");
+	if (source.includes('getColors')) head.push(...(tokens.match(/^@source inline.*$/gm) ?? []), "@source inline('text-white');");
 
 	const rule = (selector: string, lines: string[]) => `${selector} {\n${lines.map((line) => `\t${line}`).join('\n')}\n}`;
 	const css = [

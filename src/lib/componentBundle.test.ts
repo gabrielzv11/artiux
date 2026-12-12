@@ -6,7 +6,7 @@ import { bundleSlugs, getComponentBundle } from './componentBundle';
 
 const pages = fs
 	.readdirSync('src/app/components', { withFileTypes: true })
-	.filter((entry) => entry.isDirectory() && entry.name !== 'utils')
+	.filter((entry) => entry.isDirectory() && !['utils', 'fundamentos'].includes(entry.name))
 	.map((entry) => entry.name);
 
 describe('getComponentBundle', () => {

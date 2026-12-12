@@ -5,7 +5,7 @@ import { type Ref, type SVGProps } from 'react';
 
 export type { IconName };
 
-const sizeMap = {
+export const iconSizes = {
 	xs: 12,
 	sm: 16,
 	md: 20,
@@ -35,7 +35,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children'>, Va
 }
 
 export function Icon({ icon, size = 'md', strokeWidth, className, ref, ...props }: IconProps) {
-	const fontSize = sizeMap[size ?? 'md'];
+	const fontSize = iconSizes[size ?? 'md'];
 
 	return (
 		<DynamicIcon
