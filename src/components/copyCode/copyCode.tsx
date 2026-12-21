@@ -63,32 +63,34 @@ export default function CopyCode({ installs = previewInstalls, code, fileName, .
 
 	return (
 		<div className='flex w-full flex-col gap-4 font-mono text-white' {...props}>
-			<div className='overflow-hidden rounded-2xl border-2 border-[#3B341F] bg-[#09090B] shadow-2xl'>
-				<div className='flex items-center gap-1 border-b border-[#3B341F] px-2 pt-2'>
-					{packageManagers.map((item) => (
-						<button
-							key={item}
-							onClick={() => setPm(item)}
-							className='relative px-3 py-1.5 text-xs outline-none'
-							style={{ transformStyle: 'preserve-3d' }}
-						>
-							{pm === item && (
-								<motion.div
-									layoutId='pm-indicator'
-									transition={{ type: 'spring', bounce: 0.3, duration: 0.6 }}
-									className='absolute inset-0 rounded-t-lg bg-white/10'
-								/>
-							)}
-							<span className={cn('relative', pm === item ? 'text-white' : 'text-muted-foreground')}>{item}</span>
-						</button>
-					))}
-				</div>
+			{installs && (
+				<div className='overflow-hidden rounded-2xl border-2 border-[#3B341F] bg-[#09090B] shadow-2xl'>
+					<div className='flex items-center gap-1 border-b border-[#3B341F] px-2 pt-2'>
+						{packageManagers.map((item) => (
+							<button
+								key={item}
+								onClick={() => setPm(item)}
+								className='relative px-3 py-1.5 text-xs outline-none'
+								style={{ transformStyle: 'preserve-3d' }}
+							>
+								{pm === item && (
+									<motion.div
+										layoutId='pm-indicator'
+										transition={{ type: 'spring', bounce: 0.3, duration: 0.6 }}
+										className='absolute inset-0 rounded-t-lg bg-white/10'
+									/>
+								)}
+								<span className={cn('relative', pm === item ? 'text-white' : 'text-muted-foreground')}>{item}</span>
+							</button>
+						))}
+					</div>
 
-				<div className='flex items-center justify-between gap-2 px-4 py-3'>
-					<pre className='text-muted-foreground overflow-x-auto text-start text-xs break-words whitespace-pre-wrap'>{commands[pm]}</pre>
-					<CodeButton code={commands[pm]} className='shrink-0' />
+					<div className='flex items-center justify-between gap-2 px-4 py-3'>
+						<pre className='text-muted-foreground overflow-x-auto text-start text-xs break-words whitespace-pre-wrap'>{commands[pm]}</pre>
+						<CodeButton code={commands[pm]} className='shrink-0' />
+					</div>
 				</div>
-			</div>
+			)}
 
 			{code && (
 				<motion.div

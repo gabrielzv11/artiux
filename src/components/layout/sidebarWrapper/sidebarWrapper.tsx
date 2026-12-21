@@ -27,6 +27,18 @@ export default function SidebarWrapper({ children, ...props }: SidebarWrapperPro
 			],
 		},
 		{
+			label: 'Fundamentos',
+			type: 'group',
+			href: '/components/fundamentos',
+			items: [
+				{ label: 'Cor', href: '/components/fundamentos/cor' },
+				{ label: 'Tipografia', href: '/components/fundamentos/tipografia' },
+				{ label: 'Espaço e raio', href: '/components/fundamentos/espaco-e-raio' },
+				{ label: 'Movimento', href: '/components/fundamentos/movimento' },
+				{ label: 'Ícones', href: '/components/fundamentos/icones' },
+			],
+		},
+		{
 			label: 'Componentes',
 			type: 'group',
 			href: '/components',
