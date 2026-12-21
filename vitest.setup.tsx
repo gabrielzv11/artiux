@@ -10,7 +10,7 @@ MotionGlobalConfig.skipAnimations = true;
 
 // O DynamicIcon carrega cada ícone por import dinâmico; nos testes basta saber qual ícone foi pedido.
 vi.mock('lucide-react/dynamic', () => ({
-	DynamicIcon: ({ name, size, ...props }: SVGProps<SVGSVGElement> & { name: string; size: number }) => (
+	DynamicIcon: ({ name, size, fallback: _, ...props }: SVGProps<SVGSVGElement> & { name: string; size: number; fallback?: unknown }) => (
 		<svg data-icon={name} width={size} height={size} {...props} />
 	),
 }));
