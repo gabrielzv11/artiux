@@ -1,7 +1,8 @@
 import { cn } from '@/lib/utils';
 import { cva, VariantProps } from 'class-variance-authority';
-import { DynamicIcon, type IconName } from 'lucide-react/dynamic';
+import { type IconName } from 'lucide-react/dynamic';
 import { type Ref, type SVGProps } from 'react';
+import { DynamicIcon } from './dynamicIcon';
 
 export type { IconName };
 

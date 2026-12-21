@@ -93,6 +93,9 @@ export default function IconsComponent() {
 							code={componentCode}
 							fileName='artiux/components/icons/index.tsx'
 						/>
+						<div className='mt-4'>
+							<CopyCode installs='' code={dynamicIconCode} fileName='artiux/components/icons/dynamicIcon.tsx' />
+						</div>
 					</div>
 				</section>
 			</div>
@@ -126,11 +129,25 @@ import { Icon } from '@/artiux/components/icons';
 <Icon icon='bell' className='text-primary size-6' />
 `;
 
+const dynamicIconCode = `
+'use client';
+
+import { Icon as LucideIcon, type LucideProps } from 'lucide-react';
+import { DynamicIcon as LucideDynamicIcon, type IconName } from 'lucide-react/dynamic';
+
+// O lucide não renderiza nada no servidor nem até o ícone carregar: um svg vazio com as mesmas props reserva o espaço.
+// Fica num arquivo client porque o fallback é uma função, que um Server Component não pode passar adiante.
+export function DynamicIcon({ ref, name, ...props }: LucideProps & { name: IconName }) {
+	return <LucideDynamicIcon {...props} ref={ref} name={name} fallback={() => <LucideIcon {...props} iconNode={[]} />} />;
+}
+`;
+
 const componentCode = `
 import { cn } from '@/lib/utils';
 import { cva, VariantProps } from 'class-variance-authority';
-import { DynamicIcon, type IconName } from 'lucide-react/dynamic';
+import { type IconName } from 'lucide-react/dynamic';
 import { type Ref, type SVGProps } from 'react';
+import { DynamicIcon } from './dynamicIcon';
 
 export type { IconName };
 
