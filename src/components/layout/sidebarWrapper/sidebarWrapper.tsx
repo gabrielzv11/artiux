@@ -24,6 +24,10 @@ export default function SidebarWrapper({ children, ...props }: SidebarWrapperPro
 					label: 'Utils',
 					href: '/components/utils',
 				},
+				{
+					label: 'MCP',
+					href: '/components/mcp',
+				},
 			],
 		},
 		{
