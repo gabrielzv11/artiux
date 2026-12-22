@@ -43,6 +43,8 @@ const names = new Map(componentsNavItems.map((item) => [item.href.split('/').pop
 
 export const bundleSlugs = [...new Set([...names.keys(), ...Object.keys(overrides)])];
 
+export const getComponentName = (slug: string) => overrides[slug]?.name ?? names.get(slug) ?? slug;
+
 const root = process.cwd();
 const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
 
@@ -105,7 +107,7 @@ function collectStyles(source: string) {
 }
 
 export function getComponentBundle(slug: string): ComponentBundle {
-	const { name = names.get(slug) ?? slug, files: entries = [defaultFile(slug)], packages: extraPackages = [] } = overrides[slug] ?? {};
+	const { files: entries = [defaultFile(slug)], packages: extraPackages = [] } = overrides[slug] ?? {};
 
 	const files = new Map<string, string>();
 	const packages = new Set(extraPackages);
@@ -134,7 +136,7 @@ export function getComponentBundle(slug: string): ComponentBundle {
 	const typings = installable.map((pkg) => `@types/${pkg.replace(/^@/, '').replace('/', '__')}`).filter((pkg) => versions[pkg]);
 
 	return {
-		name,
+		name: getComponentName(slug),
 		files: [...files].map(([file, code]) => ({ path: file, code: code.trim() })),
 		dependencies: installable.map(withVersion),
 		devDependencies: typings.map(withVersion),

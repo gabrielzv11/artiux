@@ -23,6 +23,16 @@ O time apenas cola direto no projeto, mantendo consistência visual.
 - Realizar testes em diversos cenários e implantar testes automatizados para garantir manutenabilidade.
 - Implementar instalação via CLI
 
+## MCP
+
+O site expõe um servidor MCP somente leitura em `/api/mcp`, para a IA de quem usa o ArtIux instalar os componentes no próprio projeto. A página `/components/mcp` mostra como conectar.
+
+- `list_components`: lista os componentes.
+- `get_component`: passos, dependências, tokens, exemplo, props e código de um componente.
+- `get_tokens`: o `tokens.css` completo.
+
+Os dados saem dos fontes e das páginas de `src/app/components`, então um componente novo em `componentsNavItems` entra sozinho.
+
 ## Rodando localmente
 
 ```bash
