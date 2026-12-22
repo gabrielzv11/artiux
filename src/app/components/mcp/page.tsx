@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 import { Aside } from '@/artiux/components/aside';
-import CopyCode from '@/components/copyCode/copyCode';
+import CodeButton from '@/components/copyCode/codebutton';
 
 export const metadata: Metadata = { title: 'MCP' };
 
@@ -21,6 +21,15 @@ const tools = [
 	{ name: 'get_tokens', description: 'Entrega o tokens.css, com cores, raios, sombra e animações.' },
 ];
 
+function CopyLine({ code }: { code: string }) {
+	return (
+		<div className='flex items-center justify-between gap-4 rounded-2xl border-2 border-[#3B341F] bg-[#09090B] px-4 py-3'>
+			<code className='min-w-0 text-sm break-words'>{code}</code>
+			<CodeButton code={code} className='shrink-0' />
+		</div>
+	);
+}
+
 export default function Mcp() {
 	return (
 		<div className='flex items-start gap-10'>
@@ -34,7 +43,7 @@ export default function Mcp() {
 					<h2 className='text-2xl font-bold'>Claude Code</h2>
 					<p className='text-muted-foreground mt-2'>Rode no terminal, na pasta do seu projeto:</p>
 					<div className='mt-4'>
-						<CopyCode installs='' code={`claude mcp add --transport http artiux ${url}`} fileName='terminal.sh' />
+						<CopyLine code={`claude mcp add --transport http artiux ${url}`} />
 					</div>
 				</section>
 
@@ -44,7 +53,7 @@ export default function Mcp() {
 						Em clientes que aceitam MCP por HTTP, adicione um servidor com o endereço abaixo. Não precisa de login.
 					</p>
 					<div className='mt-4'>
-						<CopyCode installs='' code={url} fileName='endereco.txt' />
+						<CopyLine code={url} />
 					</div>
 				</section>
 
